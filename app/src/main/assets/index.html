@@ -69,7 +69,7 @@ body.night .prayer-box,body.night .note{background:#202d45;color:#e5e8ef;border-
  <div class="section-heading"><div><h2>وقفة هادئة</h2><p>كلمات قصيرة من إعداد التطبيق</p></div></div>
  <section class="content-card"><div class="caption">تأمل قصير</div><h3>ابدأ يومك بقلب هادئ</h3><p>مش لازم تكون كل الأمور واضحة قدامك من أول اليوم. خُد خطوة صغيرة بمحبة، واطلب من ربنا حكمة في كلامك، وسلام في قلبك، وقوة تعمل الخير اللي تقدر عليه.</p><div class="prayer-box"><b>صلاة قصيرة من إعداد التطبيق</b><br>يا رب، نوّر فكري، واهدِ خطواتي، وعلّمني أن أرى الخير في يومي، وأن أكون سبب سلام وتشجيع لكل من أقابله. آمين.</div></section>
 </div>
-<section class="content-page" id="contentPage"><div class="page-top"><button class="back" onclick="goHome()">→ رجوع للأقسام</button><h2 id="pageTitle"></h2><p id="pageSub"></p></div><div class="page-body" id="pageBody"></div></section>
+<section class="content-page" id="contentPage"><div class="page-top"><div class="page-actions"><button class="back" onclick="goHome()">→ رجوع للأقسام</button><button class="back" onclick="saveCurrent()">♡ حفظ في المفضلة</button></div><h2 id="pageTitle"></h2><p id="pageSub"></p></div><div class="page-body" id="pageBody"></div></section>
 <section class="content-page" id="searchPage"><div class="page-top"><button class="back" onclick="goHome()">→ رجوع</button><h2>نتائج البحث</h2><p id="searchLabel"></p></div><div class="page-body" id="searchResults"></div></section>
 <div class="footer">قبطية اليوم • نسخة تجريبية مطوّرة<br>المحتوى الطقسي الكامل يُضاف بعد المراجعة على مصدر كنسي معتمد.</div>
 </main>
@@ -115,6 +115,7 @@ function showDetail(title,text){
 }
 function getFavs(){try{return JSON.parse(localStorage.getItem('qebtia-favs')||'[]')}catch(e){return[]}}
 function saveFav(id){const f=getFavs();if(!f.includes(id))f.push(id);localStorage.setItem('qebtia-favs',JSON.stringify(f));alert('اتحفظ في المفضلة');}
+function saveCurrent(){if(currentSection)saveFav(currentSection);}
 function renderFavorites(){
  const el=document.getElementById('favoritesList');if(!el)return;const favs=getFavs();
  if(!favs.length){el.innerHTML='<div class="content-card empty">لسه ما حفظتش حاجة. افتح أي قسم واضغط حفظ علشان تلاقيه هنا.</div>';return;}
