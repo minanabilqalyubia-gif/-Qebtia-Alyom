@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a32">
+<title>قبطية اليوم</title>
+<style>
+:root{--navy:#101a32;--gold:#d7b66b;--paper:#f6f1e6;--ink:#202b40}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(135deg,#0d1730,#26395c);color:white;padding:28px 20px 32px;border-bottom:4px solid var(--gold)}
+header small{color:#e7d5a4}h1{margin:8px 0;font-size:30px}header p{margin:0;color:#e6e9ef}
+main{max-width:760px;margin:auto;padding:20px}.intro{background:white;border:1px solid #e6dcc7;border-radius:18px;padding:18px;margin-top:-12px;box-shadow:0 8px 25px #1a274014}
+h2{font-size:19px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+button{font:inherit}.tile{border:1px solid #e6dcc7;background:white;border-radius:16px;padding:17px 12px;text-align:right;color:var(--ink);min-height:86px;cursor:pointer}
+.tile b{display:block;color:#9a762f;margin-bottom:7px}.tile span{font-size:13px;color:#667085}
+.note{font-size:13px;line-height:1.8;color:#5e6675;margin-top:18px}.panel{display:none;background:white;border-radius:16px;padding:18px;margin-top:16px;border:1px solid #e6dcc7}.panel button{background:var(--navy);color:white;border:0;border-radius:10px;padding:10px 16px;margin-top:10px}
+footer{text-align:center;color:#7a7f89;font-size:12px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><small>دليلك القبطي اليومي</small><h1>قبطية اليوم</h1><p>صلوات • قراءات • طقوس • معرفة كنسية</p></header>
+<main>
+<section class="intro"><h2>أهلاً بيك</h2><p>اجمع صلواتك وقراءتك الكنسية في مكان واحد.</p></section>
+<h2 style="margin-top:24px">أقسام التطبيق</h2>
+<div class="grid">
+<button class="tile" onclick="show('الكتاب المقدس','قسم الكتاب المقدس قيد التجهيز. ستضاف النصوص بعد مراجعة مصدر موثوق.')"><b>الكتاب المقدس</b><span>أسفار وإصحاحات</span></button>
+<button class="tile" onclick="show('الخولاجي المقدس','رفع بخور باكر • القداس الغريغوري • القداس الباسيلي')"><b>الخولاجي المقدس</b><span>صلوات القداس والبخور</span></button>
+<button class="tile" onclick="show('الأجبية','صلوات السواعي: باكر، الثالثة، السادسة، التاسعة، الغروب، النوم.')"><b>الأجبية</b><span>صلوات السواعي</span></button>
+<button class="tile" onclick="show('القطمارس والقراءات','القراءات اليومية تحتاج ربطاً بتقويم كنسي موثوق قبل نشرها.')"><b>القطمارس</b><span>قراءات اليوم والمناسبات</span></button>
+<button class="tile" onclick="show('التسبحة والألحان','فهرس التسبحة والألحان قيد الإعداد وفق ترتيب كنسي معتمد.')"><b>التسبحة والألحان</b><span>الألحان والمواسم</span></button>
+<button class="tile" onclick="show('السنكسار والقديسون','سير القديسين وتذكاراتهم قيد التجهيز والمراجعة.')"><b>السنكسار</b><span>القديسون والتذكارات</span></button>
+<button class="tile" onclick="show('التقويم القبطي','التقويم القبطي والمناسبات سيضافان بعد التحقق من الحسابات الكنسية.')"><b>التقويم القبطي</b><span>الشهور والأعياد</span></button>
+<button class="tile" onclick="show('المكتبة الكنسية','مقالات وشروحات تعليمية موثقة قيد الإعداد.')"><b>المكتبة الكنسية</b><span>تعليم ومعرفة</span></button>
+<button class="tile" onclick="show('المفضلة والتذكيرات','المفضلة والإشعارات الفعلية لم تفعّل بعد في هذه النسخة الأولية.')"><b>المفضلة والتذكيرات</b><span>تنظيم يومك الروحي</span></button>
+</div>
+<section id="panel" class="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button onclick="document.getElementById('panel').style.display='none'">إغلاق</button></section>
+<p class="note">هذه نسخة تجريبية أولية للواجهة فقط. لا تحتوي بعد على النصوص الطقسية الكاملة أو قراءات يومية موثقة أو إشعارات مفعّلة.</p>
+</main>
+<footer>قبطية اليوم • نسخة تجريبية</footer>
+<script>function show(t,m){document.getElementById('panelTitle').textContent=t;document.getElementById('panelText').textContent=m;document.getElementById('panel').style.display='block';document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}</script>
+</body></html>
