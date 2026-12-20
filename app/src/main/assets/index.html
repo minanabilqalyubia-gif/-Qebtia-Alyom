@@ -2,42 +2,137 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#101a32">
 <title>قبطية اليوم</title>
 <style>
-:root{--navy:#101a32;--gold:#d7b66b;--paper:#f6f1e6;--ink:#202b40}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}
-header{background:linear-gradient(135deg,#0d1730,#26395c);color:white;padding:28px 20px 32px;border-bottom:4px solid var(--gold)}
-header small{color:#e7d5a4}h1{margin:8px 0;font-size:30px}header p{margin:0;color:#e6e9ef}
-main{max-width:760px;margin:auto;padding:20px}.intro{background:white;border:1px solid #e6dcc7;border-radius:18px;padding:18px;margin-top:-12px;box-shadow:0 8px 25px #1a274014}
-h2{font-size:19px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-button{font:inherit}.tile{border:1px solid #e6dcc7;background:white;border-radius:16px;padding:17px 12px;text-align:right;color:var(--ink);min-height:86px;cursor:pointer}
-.tile b{display:block;color:#9a762f;margin-bottom:7px}.tile span{font-size:13px;color:#667085}
-.note{font-size:13px;line-height:1.8;color:#5e6675;margin-top:18px}.panel{display:none;background:white;border-radius:16px;padding:18px;margin-top:16px;border:1px solid #e6dcc7}.panel button{background:var(--navy);color:white;border:0;border-radius:10px;padding:10px 16px;margin-top:10px}
-footer{text-align:center;color:#7a7f89;font-size:12px;padding:20px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{--navy:#101a32;--navy2:#1d3156;--gold:#c7a45d;--gold2:#ead7a7;--paper:#f8f2e5;--ink:#263149;--muted:#73798a;--card:rgba(255,253,247,.94);--line:#e7dcc5;--scale:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:calc(16px * var(--scale));line-height:1.8}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:url("coptic-frame.webp") center/100% 100% no-repeat;opacity:.31;pointer-events:none}
+button,input{font:inherit}button{cursor:pointer}
+.top{color:#fff;padding:30px 22px 25px;background:radial-gradient(circle at 50% -40%,#52658a 0%,transparent 45%),linear-gradient(140deg,#0b1428,#1b3157 75%,#263d65);border-bottom:4px solid var(--gold);box-shadow:0 8px 26px #101a3222;position:relative;overflow:hidden}
+.top:after{content:"✦";position:absolute;left:22px;bottom:-42px;font-size:145px;color:#d6b96f16}
+.top-inner{max-width:900px;margin:auto;position:relative;z-index:1}
+.brandline{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border:1px solid #e6ca80;border-radius:16px;display:grid;place-items:center;color:#f5d98e;background:linear-gradient(145deg,#344a70,#111c36);font-size:28px}
+.brand-small{font-size:12px;color:#e4cf9c}h1{margin:0;font-size:29px;line-height:1.35}.subtitle{margin:8px 0 0;color:#dbe1ed;font-size:13px}
+.top-tools{display:flex;gap:8px;margin-top:20px;align-items:center}.search{flex:1;min-width:0;background:#ffffff16;border:1px solid #ffffff35;border-radius:14px;padding:10px 13px;color:#fff;outline:none}.search::placeholder{color:#e1e6efb0}
+.toolbtn{border:1px solid #e4cb8a66;background:#ffffff12;color:#fff;border-radius:12px;padding:9px 12px;min-width:42px}
+main{max-width:900px;margin:auto;padding:18px 16px 34px}
+.welcome{padding:20px 19px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,250,237,.94));border:1px solid var(--gold2);border-radius:20px;box-shadow:0 10px 30px #3b2c1714}
+.eyebrow{font-size:11px;font-weight:bold;color:#96763a;letter-spacing:.6px}.welcome h2{font-size:20px;margin:5px 0;color:var(--navy)}.welcome p{margin:0;color:#555f73;font-size:14px}
+.daily{margin-top:14px;padding:18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#253b62,#101a32);border:1px solid #d4b66d;box-shadow:0 9px 22px #101a3220;position:relative;overflow:hidden}.daily:before{content:"✝";position:absolute;left:15px;top:0;color:#e7c87723;font-size:100px;line-height:1}
+.daily .eyebrow{color:#eed69d}.daily blockquote{margin:9px 0 4px;font-size:18px;line-height:2;font-weight:bold;position:relative}.daily small{color:#d7ddeb;font-size:12px}.source-link{color:#f2d88e;text-decoration:none;border-bottom:1px solid #f2d88e77}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 2px 13px}.section-heading h2{margin:0;color:var(--navy);font-size:20px}.section-heading p{margin:0;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{position:relative;overflow:hidden;text-align:right;border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;min-height:132px;color:var(--ink);background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(252,246,231,.94));box-shadow:0 5px 16px #3527110b}
+.tile:after{content:"";position:absolute;width:88px;height:88px;border:1px solid #c7a45d40;border-radius:50%;left:-27px;bottom:-35px;box-shadow:0 0 0 9px #c7a45d0b,0 0 0 19px #c7a45d08}.tile:active{transform:scale(.98)}
+.tile .symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#fff3d2,#e9d4a2);color:#785b25;font-size:22px;margin-bottom:10px}
+.tile b{display:block;color:#82652e;font-size:15px;margin-bottom:3px}.tile span:last-child{display:block;font-size:11px;color:#6d7483;line-height:1.7}
+.content-page{display:none;margin-top:18px}.page-top{background:linear-gradient(135deg,#13213d,#2b456f);border:1px solid #d6b76e;border-radius:20px;color:white;padding:20px;position:relative;overflow:hidden;box-shadow:0 9px 24px #101a3220}.page-top:after{content:"✧";position:absolute;left:10px;bottom:-43px;font-size:120px;color:#e3c47724}
+.back{border:1px solid #ffffff48;color:white;background:#ffffff12;border-radius:11px;padding:6px 12px;font-size:12px}.page-top h2{position:relative;margin:12px 0 4px;font-size:23px}.page-top p{position:relative;margin:0;color:#e1e6ef;font-size:13px}
+.page-body{padding:15px 0}.content-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 12px;box-shadow:0 5px 18px #31230e0d}.content-card h3{margin:0 0 8px;font-size:17px;color:var(--navy)}.content-card p{margin:7px 0;color:#505b70;font-size:14px}.content-card .caption{font-size:11px;color:#95763d;font-weight:bold}
+.verse{font-size:18px!important;line-height:2.1;color:#2c3e5a!important;font-weight:bold}.pill{display:inline-block;background:#f4ead1;color:#80632d;border:1px solid #e4d2a9;border-radius:99px;padding:3px 10px;font-size:11px;margin:3px 2px}
+.list-card{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid #e8dec9;border-radius:15px;background:#fffdf8;margin:9px 0}.list-icon{flex:0 0 38px;height:38px;display:grid;place-items:center;background:#f2e6c9;color:#8c6d32;border-radius:12px;font-size:18px}.list-card h4{margin:0;color:#293853;font-size:14px}.list-card p{margin:3px 0 0;color:#697184;font-size:12px}
+.prayer-box{padding:16px;border-right:4px solid var(--gold);background:linear-gradient(135deg,#fff9e9,#f8efda);border-radius:14px;margin-top:11px;color:#38435a}.prayer-box b{color:#87682f;font-size:12px}
+.action{display:inline-block;text-decoration:none;border:0;background:linear-gradient(135deg,#172743,#263d65);color:white;border-radius:12px;padding:10px 15px;font-size:13px;margin-top:10px}.light-action{background:#f3e8ce;color:#715628;border:1px solid #dfc993;border-radius:12px;padding:8px 12px;font-size:12px;margin-top:8px}
+.note{background:#f7f0df;border:1px solid #e6d8b8;color:#6a614f;border-radius:14px;padding:12px;font-size:12px;line-height:1.8}.footer{text-align:center;color:#777c89;font-size:11px;padding:24px 10px 8px}.hidden{display:none!important}.result{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fffdf8;padding:13px;border-radius:13px;margin:8px 0;color:var(--ink)}.empty{text-align:center;color:#777;padding:22px;font-size:13px}
+body.night{--paper:#0b1220;--ink:#e7e9ef;--muted:#b2b7c4;--card:#172238;--line:#34415a}body.night:before{opacity:.11}
+body.night .welcome,body.night .tile,body.night .content-card,body.night .list-card{background:rgba(24,35,56,.96);border-color:#45516a;color:#e7e9ef}
+body.night .welcome h2,body.night .section-heading h2,body.night .content-card h3,body.night .list-card h4{color:#f0d99f}
+body.night .welcome p,body.night .content-card p,body.night .list-card p,body.night .tile span{color:#c4cad6}body.night .tile b{color:#e1c17a}
+body.night .prayer-box,body.night .note{background:#202d45;color:#e5e8ef;border-color:#49556d}body.night .prayer-box b{color:#f0d99f}body.night .result{background:#202d45;color:white;border-color:#45516a}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding-top:36px}.tile{min-height:145px}main{padding-left:22px;padding-right:22px}}
 </style>
 </head>
 <body>
-<header><small>دليلك القبطي اليومي</small><h1>قبطية اليوم</h1><p>صلوات • قراءات • طقوس • معرفة كنسية</p></header>
+<header class="top"><div class="top-inner">
+ <div class="brandline"><div class="brandmark">✝</div><div><div class="brand-small">دليلك القبطي اليومي</div><h1>قبطية اليوم</h1><div class="subtitle">نورٌ للقراءة، وهدوءٌ للصلاة، ومعرفةٌ تنمو كل يوم</div></div></div>
+ <div class="top-tools"><input class="search" id="searchInput" placeholder="ابحث في أقسام التطبيق..." oninput="searchContent(this.value)"><button class="toolbtn" onclick="toggleTheme()" title="الوضع الليلي">☾</button><button class="toolbtn" onclick="changeFont(1)" title="تكبير الخط">A+</button></div>
+</div></header>
 <main>
-<section class="intro"><h2>أهلاً بيك</h2><p>اجمع صلواتك وقراءتك الكنسية في مكان واحد.</p></section>
-<h2 style="margin-top:24px">أقسام التطبيق</h2>
-<div class="grid">
-<button class="tile" onclick="show('الكتاب المقدس','قسم الكتاب المقدس قيد التجهيز. ستضاف النصوص بعد مراجعة مصدر موثوق.')"><b>الكتاب المقدس</b><span>أسفار وإصحاحات</span></button>
-<button class="tile" onclick="show('الخولاجي المقدس','رفع بخور باكر • القداس الغريغوري • القداس الباسيلي')"><b>الخولاجي المقدس</b><span>صلوات القداس والبخور</span></button>
-<button class="tile" onclick="show('الأجبية','صلوات السواعي: باكر، الثالثة، السادسة، التاسعة، الغروب، النوم.')"><b>الأجبية</b><span>صلوات السواعي</span></button>
-<button class="tile" onclick="show('القطمارس والقراءات','القراءات اليومية تحتاج ربطاً بتقويم كنسي موثوق قبل نشرها.')"><b>القطمارس</b><span>قراءات اليوم والمناسبات</span></button>
-<button class="tile" onclick="show('التسبحة والألحان','فهرس التسبحة والألحان قيد الإعداد وفق ترتيب كنسي معتمد.')"><b>التسبحة والألحان</b><span>الألحان والمواسم</span></button>
-<button class="tile" onclick="show('السنكسار والقديسون','سير القديسين وتذكاراتهم قيد التجهيز والمراجعة.')"><b>السنكسار</b><span>القديسون والتذكارات</span></button>
-<button class="tile" onclick="show('التقويم القبطي','التقويم القبطي والمناسبات سيضافان بعد التحقق من الحسابات الكنسية.')"><b>التقويم القبطي</b><span>الشهور والأعياد</span></button>
-<button class="tile" onclick="show('المكتبة الكنسية','مقالات وشروحات تعليمية موثقة قيد الإعداد.')"><b>المكتبة الكنسية</b><span>تعليم ومعرفة</span></button>
-<button class="tile" onclick="show('المفضلة والتذكيرات','المفضلة والإشعارات الفعلية لم تفعّل بعد في هذه النسخة الأولية.')"><b>المفضلة والتذكيرات</b><span>تنظيم يومك الروحي</span></button>
+<div id="homeView">
+ <section class="welcome"><div class="eyebrow">سلام ونعمة</div><h2>أهلاً بيك في قبطية اليوم</h2><p>مكان يجمع لك أبواب الصلاة والقراءة والمعرفة الكنسية، بتصميم هادئ يساعدك تقرأ براحتك وتحتفظ بما تحب.</p></section>
+ <section class="daily"><div class="eyebrow">من الإنجيل • للتأمل اليوم</div><blockquote>«أبانا الذي في السماوات، ليتقدّس اسمك. ليأت ملكوتك»</blockquote><small>إنجيل متى ٦: ٩–١٠ • <a class="source-link" href="https://copticorthodox.church/bible/%D8%A5%D9%86%D8%AC%D9%8A%D9%84-%D9%85%D8%AA%D9%89-%D8%A7%D9%84%D8%A3%D8%B5%D8%AD%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3/" target="_blank">المصدر الكنسي</a></small></section>
+ <div class="section-heading"><div><h2>أقسام التطبيق</h2><p>اختار القسم اللي تحب تبدأ منه</p></div><p>٩ أقسام</p></div>
+ <div class="grid">
+  <button class="tile" onclick="showSection('bible')"><span class="symbol">📖</span><b>الكتاب المقدس</b><span>كلمة الله • أسفار • تأملات</span></button>
+  <button class="tile" onclick="showSection('kh')"><span class="symbol">✝</span><b>الخولاجي المقدس</b><span>رفع بخور • قداسات</span></button>
+  <button class="tile" onclick="showSection('agpeya')"><span class="symbol">🙏</span><b>الأجبية</b><span>صلوات السواعي</span></button>
+  <button class="tile" onclick="showSection('readings')"><span class="symbol">📜</span><b>القطمارس والقراءات</b><span>قراءات ومناسبات كنسية</span></button>
+  <button class="tile" onclick="showSection('tasbeha')"><span class="symbol">♫</span><b>التسبحة والألحان</b><span>الألحان والمواسم</span></button>
+  <button class="tile" onclick="showSection('synaxarium')"><span class="symbol">🕯</span><b>السنكسار والقديسون</b><span>سير وتذكارات</span></button>
+  <button class="tile" onclick="showSection('calendar')"><span class="symbol">☼</span><b>التقويم القبطي</b><span>الشهور والأعياد</span></button>
+  <button class="tile" onclick="showSection('library')"><span class="symbol">✧</span><b>المكتبة الكنسية</b><span>تعليم ومعرفة روحية</span></button>
+  <button class="tile" onclick="showSection('favorites')"><span class="symbol">♡</span><b>المفضلة</b><span>احفظ ما تريد الرجوع إليه</span></button>
+ </div>
+ <div class="section-heading"><div><h2>وقفة هادئة</h2><p>كلمات قصيرة من إعداد التطبيق</p></div></div>
+ <section class="content-card"><div class="caption">تأمل قصير</div><h3>ابدأ يومك بقلب هادئ</h3><p>مش لازم تكون كل الأمور واضحة قدامك من أول اليوم. خُد خطوة صغيرة بمحبة، واطلب من ربنا حكمة في كلامك، وسلام في قلبك، وقوة تعمل الخير اللي تقدر عليه.</p><div class="prayer-box"><b>صلاة قصيرة من إعداد التطبيق</b><br>يا رب، نوّر فكري، واهدِ خطواتي، وعلّمني أن أرى الخير في يومي، وأن أكون سبب سلام وتشجيع لكل من أقابله. آمين.</div></section>
 </div>
-<section id="panel" class="panel"><h2 id="panelTitle"></h2><p id="panelText"></p><button onclick="document.getElementById('panel').style.display='none'">إغلاق</button></section>
-<p class="note">هذه نسخة تجريبية أولية للواجهة فقط. لا تحتوي بعد على النصوص الطقسية الكاملة أو قراءات يومية موثقة أو إشعارات مفعّلة.</p>
+<section class="content-page" id="contentPage"><div class="page-top"><button class="back" onclick="goHome()">→ رجوع للأقسام</button><h2 id="pageTitle"></h2><p id="pageSub"></p></div><div class="page-body" id="pageBody"></div></section>
+<section class="content-page" id="searchPage"><div class="page-top"><button class="back" onclick="goHome()">→ رجوع</button><h2>نتائج البحث</h2><p id="searchLabel"></p></div><div class="page-body" id="searchResults"></div></section>
+<div class="footer">قبطية اليوم • نسخة تجريبية مطوّرة<br>المحتوى الطقسي الكامل يُضاف بعد المراجعة على مصدر كنسي معتمد.</div>
 </main>
-<footer>قبطية اليوم • نسخة تجريبية</footer>
-<script>function show(t,m){document.getElementById('panelTitle').textContent=t;document.getElementById('panelText').textContent=m;document.getElementById('panel').style.display='block';document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}</script>
+<script>
+const sections={
+ bible:{title:'الكتاب المقدس',sub:'اقرأ وتأمل في كلمة الله',html:'<article class="content-card"><div class="caption">إنجيل متى • الإصحاح السادس</div><h3>الصلاة تبدأ بعلاقة بنوّة وثقة</h3><p class="verse">«أبانا الذي في السماوات، ليتقدّس اسمك. ليأت ملكوتك»</p><p>هذه بداية الصلاة الربانية التي علّمها السيد المسيح لتلاميذه. تذكّرنا أن الصلاة ليست كلمات محفوظة فقط، بل حديث صادق مع الله وثقة في محبته.</p><span class="pill">متى ٦: ٩–١٠</span><br><a class="action" href="https://copticorthodox.church/bible/%D8%A5%D9%86%D8%AC%D9%8A%D9%84-%D9%85%D8%AA%D9%89-%D8%A7%D9%84%D8%A3%D8%B5%D8%AD%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3/" target="_blank">قراءة الإصحاح من الموقع الكنسي</a></article><article class="content-card"><h3>طريقة قراءة بسيطة</h3><div class="list-card"><div class="list-icon">١</div><div><h4>اقرأ بهدوء</h4><p>اقرأ فقرة صغيرة، ولا تستعجل إنهاء الإصحاح.</p></div></div><div class="list-card"><div class="list-icon">٢</div><div><h4>اسأل نفسك</h4><p>ما الكلمة التي لمست قلبي؟ وما الخطوة العملية التي أقدر أعملها اليوم؟</p></div></div><div class="list-card"><div class="list-icon">٣</div><div><h4>اختم بصلاة</h4><p>حوّل ما قرأته إلى طلبة أو شكر بسيط من قلبك.</p></div></div></article><div class="note">هذا القسم يحتوي حاليًا على مقتطف موثّق ورابط للمصدر الكنسي، وليس نسخة كاملة من الكتاب المقدس.</div>'},
+ kh:{title:'الخولاجي المقدس',sub:'ترتيب الخدمات الطقسية كما طلبت',html:'<article class="content-card"><div class="caption">الخدمات</div><h3>اختار الخدمة</h3><div class="list-card"><div class="list-icon">☼</div><div><h4>رفع بخور باكر</h4><p>صلاة رفع البخور في بداية النهار، وتتبع الخولاجي المقدس.</p><button class="light-action detail" data-title="رفع بخور باكر" data-text="تُراجع نصوص رفع بخور باكر وترتيب مرداته من طبعة خولاجي كنسية معتمدة قبل إدراج النص الكامل هنا.">التفاصيل</button></div></div><div class="list-card"><div class="list-icon">✝</div><div><h4>القداس الغريغوري</h4><p>إحدى صلوات القداس الإلهي المستخدمة في الكنيسة القبطية الأرثوذكسية.</p><button class="light-action detail" data-title="القداس الغريغوري" data-text="سيُعرض النص مرتبًا إلى صلوات الكاهن ومردات الشعب بعد مطابقته على نسخة كنسية معتمدة.">التفاصيل</button></div></div><div class="list-card"><div class="list-icon">✧</div><div><h4>القداس الباسيلي</h4><p>ليتورجية القداس الباسيلي بترتيبها الكنسي.</p><button class="light-action detail" data-title="القداس الباسيلي" data-text="سيُضاف النص الكامل مع تقسيمات واضحة بعد مراجعة طبعة الخولاجي المعتمدة.">التفاصيل</button></div></div></article><article class="content-card"><h3>كيف تستخدم القسم؟</h3><p>اختر الخدمة التي تحتاجها، ثم راجع ترتيبها مع أب اعترافك أو خادم طقسي عند اختلاف الطبعات أو المردات. لا ينبغي اعتبار الملخص بديلًا عن كتاب الخولاجي أثناء الصلاة الكنسية.</p></article><div class="note">الأسماء والترتيب هنا مطابقان لطلبك. النصوص الطقسية الكاملة لم أضعها من الذاكرة حتى لا أنقل ترتيبًا أو مردًا غير دقيق.</div>'},
+ agpeya:{title:'الأجبية',sub:'صلوات السواعي على مدار اليوم',html:'<article class="content-card"><div class="caption">صلوات السواعي</div><h3>محطات صلاة اليوم</h3><div class="list-card"><div class="list-icon">🌅</div><div><h4>باكر</h4><p>بداية اليوم بالشكر وتسليم اليوم لله.</p><button class="light-action detail" data-title="باكر" data-text="يا رب، أبدأ يومي في حضرتك. بارك أفكاري وكلامي وعملي، واجعلني أختار ما يرضيك. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">☀</div><div><h4>الساعة الثالثة</h4><p>تذكار حلول الروح القدس وطلب الإرشاد.</p><button class="light-action detail" data-title="الثالثة" data-text="أيها الروح القدس، أنر قلبي، وامنحني حكمة ووداعة، وساعدني أن أعمل بمحبة وأمانة. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">🌤</div><div><h4>الساعة السادسة</h4><p>تذكار صليب السيد المسيح والتأمل في محبته.</p><button class="light-action detail" data-title="السادسة" data-text="يا رب يسوع، علّمني أن أتمسك بمحبتك، وأن أحمل مسؤولياتي بصبر، وأغفر كما تغفر لي. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">🌇</div><div><h4>الساعة التاسعة</h4><p>تذكار آلام المسيح وطلب الرحمة والقوة.</p><button class="light-action detail" data-title="التاسعة" data-text="يا رب، كن سندًا لكل متعب، وعزّ كل حزين، وامنحني قلبًا رحيمًا لا يحكم على الآخرين. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">🌆</div><div><h4>الغروب</h4><p>شكر الله على عطاياه في نهاية النهار.</p><button class="light-action detail" data-title="الغروب" data-text="أشكرك يا رب على ما أعطيتني اليوم، واغفر تقصيري، واملأ بيتي وقلبي بسلامك. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">🌙</div><div><h4>النوم</h4><p>مراجعة اليوم وطلب حفظ الله أثناء الراحة.</p><button class="light-action detail" data-title="النوم" data-text="في يديك أستودع يومي يا رب. اهدأ قلبي، واغفر أخطائي، واحفظ أحبائي، وامنحني راحة بسلام. آمين.">صلاة قصيرة للتأمل</button></div></div><div class="list-card"><div class="list-icon">✦</div><div><h4>نصف الليل</h4><p>ثلاث خدمات للتأمل والسهر الروحي بحسب ترتيب الأجبية.</p><button class="light-action detail" data-title="نصف الليل" data-text="خصص وقتًا هادئًا للصلاة والتوبة وطلب السهر الروحي. النص الطقسي الكامل يُراجع من الأجبية المعتمدة.">التفاصيل</button></div></div></article><div class="note">الصلوات القصيرة التي تظهر عند الضغط هي تأملات أصلية من إعداد التطبيق، وليست نصوص الأجبية الطقسية.</div>'},
+ readings:{title:'القطمارس والقراءات',sub:'القراءة مرتبطة باليوم والموسم الكنسي',html:'<article class="content-card"><div class="caption">دليل القراءة</div><h3>كيف نعرف قراءة اليوم الصحيحة؟</h3><p>تختلف القراءات بحسب اليوم، والأحد، والصوم، والأعياد، والمناسبات الكنسية. لذلك لا يصح أن نعرض قراءة عشوائية على أنها قراءة اليوم.</p><div class="list-card"><div class="list-icon">١</div><div><h4>حدّد التاريخ</h4><p>التاريخ الميلادي والقبطي معًا.</p></div></div><div class="list-card"><div class="list-icon">٢</div><div><h4>حدّد المناسبة</h4><p>الأحد أو يوم الأسبوع أو عيد أو صوم.</p></div></div><div class="list-card"><div class="list-icon">٣</div><div><h4>راجع القطمارس</h4><p>طابق القراءة على مصدر كنسي معتمد قبل اعتمادها.</p></div></div><a class="action" href="https://copticreader.org/" target="_blank">فتح مرجع القارئ القبطي</a></article><div class="note">القراءات اليومية التلقائية لم تُفعّل بعد. هذا القسم يشرح طريقة التحقق ولا يخترع قراءة لهذا اليوم.</div>'},
+ tasbeha:{title:'التسبحة والألحان',sub:'فهرس منظم لمكونات التسبيح',html:'<article class="content-card"><div class="caption">فهرس استرشادي</div><h3>أقسام ستجدها في كتب التسبحة</h3><div class="list-card"><div class="list-icon">١</div><div><h4>الهوسات</h4><p>تسابيح كتابية تُرتّل في مناسبات وصلوات كنسية.</p></div></div><div class="list-card"><div class="list-icon">٢</div><div><h4>الإبصالية</h4><p>تسابيح ومدائح مرتبطة باليوم أو المناسبة.</p></div></div><div class="list-card"><div class="list-icon">٣</div><div><h4>الثيؤطوكيات</h4><p>تسابيح تمجّد والدة الإله وتشرح رموزًا كتابية.</p></div></div><div class="list-card"><div class="list-icon">٤</div><div><h4>الدفنار واللبش</h4><p>نصوص تختلف بحسب التذكار والموسم وترتيب اليوم.</p></div></div><div class="list-card"><div class="list-icon">٥</div><div><h4>الذكصولوجيات والمردات</h4><p>تمجيدات ومردات طقسية بحسب الخدمة.</p></div></div></article><article class="content-card"><h3>تسبحة كيهك</h3><p>سيكون لها فهرس مستقل، مع التفريق بين ترتيب أيام الأحد وباقي أيام الأسبوع، وإظهار النصوص وفق كتاب معتمد. لن أضع نصًا أو ترتيبًا غير متحقق منه.</p><span class="pill">ترتيب اليوم</span><span class="pill">إبصاليات كيهك</span><span class="pill">ثيؤطوكيات</span><span class="pill">دفنار</span></article>'},
+ synaxarium:{title:'السنكسار والقديسون',sub:'تذكارات الكنيسة وسير القديسين',html:'<article class="content-card"><div class="caption">عن السنكسار</div><h3>ما هو السنكسار؟</h3><p>السنكسار كتاب كنسي يجمع تذكارات الأعياد والقديسين والشهداء، ويعرض سيرة مختصرة تساعد القارئ يتعرف على حياة الإيمان والخدمة والثبات.</p><h3>اقرأ سيرة القديس بتأمل</h3><p>بدل ما نكتفي بمعرفة الاسم والتاريخ، اسأل: ما الفضيلة التي أتعلمها من سيرته؟ وكيف أقدر أعيشها في البيت والمدرسة والخدمة؟</p></article><div class="note">فهرس السير حسب التاريخ القبطي سيضاف بعد مطابقته على سنكسار كنسي معتمد.</div>'},
+ calendar:{title:'التقويم القبطي',sub:'شهور السنة القبطية ومناسباتها',html:'<article class="content-card"><div class="caption">شهور السنة القبطية</div><h3>الشهور بالترتيب</h3><p>توت • بابه • هاتور • كيهك • طوبة • أمشير • برمهات • برمودة • بشنس • بؤونة • أبيب • مسرى • النسيء.</p><p>السنة القبطية تتكوّن من ١٢ شهرًا، ويأتي بعدها شهر النسيء القصير. عدد أيامه يتأثر بالسنة الكبيسة.</p></article><article class="content-card"><h3>لماذا نستخدم التقويم القبطي؟</h3><p>يساعد في متابعة الأعياد والأصوام والتذكارات الكنسية، وربط القراءات بالموسم الكنسي الصحيح.</p></article><div class="note">تحويل التاريخ تلقائيًا وعرض المناسبة الحالية يحتاجان إضافة حاسبة تقويم ومراجعتها قبل إظهار أي تاريخ على أنه رسمي.</div>'},
+ library:{title:'المكتبة الكنسية',sub:'مقالات قصيرة للتعلم والنمو الروحي',html:'<article class="content-card"><div class="caption">موضوع ١</div><h3>كيف أصلي بفهم؟</h3><p>اختار مكانًا هادئًا، وابدأ باسم الله، واقرأ ببطء. حاول تفهم معنى الكلمات بدل ما تسرع فيها. ولو ذهنك اتشتت، ارجع بهدوء من غير قسوة على نفسك.</p></article><article class="content-card"><div class="caption">موضوع ٢</div><h3>الصلاة ليست عدد كلمات</h3><p>الصلاة علاقة وثقة وحوار. الكلمات تساعدنا نعبّر، لكن المهم أن يكون القلب حاضرًا وأن نترجم ما نصليه إلى محبة وغفران وعمل صالح.</p></article><article class="content-card"><div class="caption">موضوع ٣</div><h3>اجعل المعرفة محبة</h3><p>كل معلومة كنسية نتعلمها يمكن أن تقودنا إلى حياة أفضل: نفهم الطقس، نحترم ترتيب الكنيسة، ونخدم الآخرين باتضاع.</p></article><div class="note">المقالات الثلاثة أعلاه صياغة تعليمية أصلية من إعداد التطبيق، وليست اقتباسات من كتب روحية.</div>'},
+ favorites:{title:'المفضلة',sub:'كل ما تحفظه ستجده هنا على جهازك',html:'<div id="favoritesList"></div>'}
+};
+let currentSection=null;
+function showSection(id){
+ const s=sections[id];if(!s)return;currentSection=id;
+ document.getElementById('homeView').classList.add('hidden');
+ document.getElementById('searchPage').style.display='none';
+ const page=document.getElementById('contentPage');page.style.display='block';
+ document.getElementById('pageTitle').textContent=s.title;
+ document.getElementById('pageSub').textContent=s.sub;
+ document.getElementById('pageBody').innerHTML=s.html;
+ if(id==='favorites')renderFavorites();
+ document.querySelectorAll('.detail').forEach(b=>b.addEventListener('click',()=>showDetail(b.dataset.title,b.dataset.text)));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+ document.getElementById('homeView').classList.remove('hidden');
+ document.getElementById('contentPage').style.display='none';
+ document.getElementById('searchPage').style.display='none';
+ currentSection=null;window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDetail(title,text){
+ const old=document.getElementById('detailCard');if(old)old.remove();
+ const card=document.createElement('article');card.id='detailCard';card.className='content-card';
+ const h=document.createElement('h3');h.textContent=title;
+ const p=document.createElement('p');p.textContent=text;
+ const note=document.createElement('div');note.className='note';note.textContent='هذه صلاة قصيرة للتأمل من إعداد التطبيق، وليست نصًا طقسيًا معتمدًا.';
+ const close=document.createElement('button');close.className='action';close.textContent='إغلاق';close.onclick=()=>card.remove();
+ card.append(h,p,note,close);document.getElementById('pageBody').appendChild(card);card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function getFavs(){try{return JSON.parse(localStorage.getItem('qebtia-favs')||'[]')}catch(e){return[]}}
+function saveFav(id){const f=getFavs();if(!f.includes(id))f.push(id);localStorage.setItem('qebtia-favs',JSON.stringify(f));alert('اتحفظ في المفضلة');}
+function renderFavorites(){
+ const el=document.getElementById('favoritesList');if(!el)return;const favs=getFavs();
+ if(!favs.length){el.innerHTML='<div class="content-card empty">لسه ما حفظتش حاجة. افتح أي قسم واضغط حفظ علشان تلاقيه هنا.</div>';return;}
+ el.innerHTML=favs.map(id=>'<button class="result" data-open="'+id+'">'+sections[id].title+' ← فتح القسم</button>').join('');
+ el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showSection(b.dataset.open));
+}
+function toggleTheme(){document.body.classList.toggle('night');localStorage.setItem('qebtia-night',document.body.classList.contains('night')?'1':'0')}
+function changeFont(d){const old=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale'))||1;document.documentElement.style.setProperty('--scale',Math.max(.9,Math.min(1.22,old+d*.05)))}
+function searchContent(q){
+ const term=(q||'').trim();if(!term){if(document.getElementById('searchPage').style.display==='block')goHome();return;}
+ const results=Object.entries(sections).filter(([id,s])=>(s.title+' '+s.sub+' '+s.html.replace(/<[^>]*>/g,' ')).includes(term));
+ document.getElementById('homeView').classList.add('hidden');document.getElementById('contentPage').style.display='none';document.getElementById('searchPage').style.display='block';
+ document.getElementById('searchLabel').textContent='نتائج البحث عن: '+term;
+ const el=document.getElementById('searchResults');
+ if(!results.length){el.innerHTML='<div class="content-card empty">ملقيناش نتيجة مطابقة. جرّب كلمة تانية.</div>';return;}
+ el.innerHTML=results.map(([id,s])=>'<button class="result" data-open="'+id+'"><b>'+s.title+'</b><br><small>'+s.sub+'</small></button>').join('');
+ el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showSection(b.dataset.open));
+}
+if(localStorage.getItem('qebtia-night')==='1')document.body.classList.add('night');
+</script>
 </body></html>
